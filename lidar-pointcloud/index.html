@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIREWORK — Open-Source LiDAR Point-Cloud Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">
+      <span>≡</span>
+      <span id="brand-name">FIREWORK</span>
+    </div>
+    <nav class="nav-links" id="nav-links"></nav>
+    <div class="top-actions">
+      <a href="#capture" class="pill-btn" title="Jump to interactive laser slice section">
+        <i class="dot"></i><span>LIVE MODEL</span>
+      </a>
+      <button id="pause-toggle" class="pill-btn" title="Pause or resume auto-scan">Ⅱ</button>
+      <a href="#footer" class="pill-btn">CONTACT</a>
+    </div>
+  </header>
+
+  <aside class="survey-ruler" aria-hidden="true">
+    <div class="ruler-track">
+      <div class="ruler-fill" id="ruler-fill"></div>
+      <div class="ruler-ticks">
+        <span class="ruler-tick">06</span>
+        <span class="ruler-tick">07</span>
+        <span class="ruler-tick">08</span>
+        <span class="ruler-tick">09</span>
+        <span class="ruler-tick">10</span>
+        <span class="ruler-tick">11</span>
+        <span class="ruler-tick">12</span>
+      </div>
+    </div>
+    <div class="ruler-code" id="ruler-code">001</div>
+  </aside>
+
+  <section class="hero" id="hero">
+    <div class="hero-stage"><canvas id="hero-canvas"></canvas></div>
+    <div class="flags-layer" id="flags-layer"></div>
+
+    <div class="hero-hud-top">
+      <div>
+        <strong id="hero-fig">FIG. 01 / FIREWORK PAVILION / POINT CLOUD</strong>
+        <span id="hero-subfig">LOCAL GRID / 1 : 400</span>
+      </div>
+      <div class="hero-hud-right">
+        <strong id="yaw-pitch">YAW 036 / PITCH 30</strong>
+        <span id="scan-readout">SCAN 01 / 000%</span>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <div class="eyebrow" id="hero-eyebrow"></div>
+      <h1 class="hero-title" id="hero-title"></h1>
+      <p class="hero-desc" id="hero-desc"></p>
+      <div class="hero-actions">
+        <a href="#capture" class="btn-primary">
+          <span class="lbl" id="hero-cta">EXPLORE TEMPLATE</span>
+          <span class="arr">→</span>
+        </a>
+        <a href="#capture" class="btn-link">EXPLORE LIVE SLICE ↗</a>
+      </div>
+    </div>
+
+    <div class="orbit-hint">DRAG TO ORBIT / ARROWS TO ROTATE</div>
+
+    <div class="hero-strip">
+      <div id="strip-stats" style="display:contents"></div>
+      <div class="strip-chapters" id="strip-chapters"></div>
+    </div>
+  </section>
+
+  <section class="capture-section" id="capture">
+    <div class="chapters-col" id="chapters-col"></div>
+    <div class="sticky-col">
+      <div class="sticky-head">
+        <span id="slice-fig">FIG. 07.1 / CAPTURE</span>
+        <span id="slice-model-tag">FIREWORK PAVILION / LASER SLICE</span>
+      </div>
+      <div class="slice-stage"><canvas id="slice-canvas"></canvas></div>
+      <div class="sticky-tabs" id="sticky-tabs"></div>
+    </div>
+  </section>
+
+  <section class="telemetry-section" id="telemetry">
+    <div class="tele-card">
+      <div class="tele-title" id="area-title"></div>
+      <div class="tele-sub" id="area-sub"></div>
+      <div class="big-metric">
+        <strong id="area-big"></strong>
+        <span id="area-unit"></span>
+      </div>
+      <svg id="area-svg"></svg>
+    </div>
+
+    <div class="tele-card">
+      <div class="tele-title" id="heat-title"></div>
+      <div class="tele-sub" id="heat-sub"></div>
+      <div class="hm-head">
+        <span>PEAK</span>
+        <b id="heat-peak">JUN / 12:00 / 84%</b>
+      </div>
+      <div class="hm-grid" id="hm-grid"></div>
+    </div>
+
+    <div class="tele-card">
+      <div class="tele-title" id="rank-title"></div>
+      <div class="tele-sub" id="rank-sub"></div>
+      <div class="unit-switch">
+        <button class="unit-btn active" id="unit-a"></button>
+        <button class="unit-btn" id="unit-b"></button>
+      </div>
+      <div id="rank-list"></div>
+    </div>
+
+    <div class="tele-card">
+      <div class="tele-title" id="mat-title"></div>
+      <div class="tele-sub" id="mat-sub"></div>
+      <div class="mat-grid" id="mat-grid"></div>
+    </div>
+  </section>
+
+  <footer class="footer-section" id="footer">
+    <div class="footer-fig" id="footer-fig"></div>
+    <h2 class="footer-title" id="footer-title"></h2>
+    <div class="footer-bar">
+      <div class="footer-email">
+        <small id="footer-write"></small>
+        <a id="footer-email-link" href="mailto:hello@firework.studio">hello@firework.studio</a>
+      </div>
+      <a href="#hero" class="btn-primary">
+        <span class="lbl" id="footer-cta">BACK TO TOP</span>
+        <span class="arr">↑</span>
+      </a>
+    </div>
+    <canvas id="wordmark-canvas"></canvas>
+    <div class="footer-meta">
+      <span>FIREWORK STUDIO · MIT OPEN-SOURCE TEMPLATE</span>
+      <span>EDIT CONFIG.JS TO CUSTOMIZE</span>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="pointcloud.js"></script>
+  <script src="charts.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
